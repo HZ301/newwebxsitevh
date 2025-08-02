@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=KodeMono:wght@100..900&display=swap');
+
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000000;
+  background-image: radial-gradient(circle at 50% 50%, rgba(0, 255, 209, 0.1) 0%, transparent 50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.loading-screen.fade-out {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+}
+
+.infinity-container {
+  position: relative;
+  animation: infinityZoom 1s ease-out forwards;
+}
+
+@keyframes infinityZoom {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+.infinity-loop {
+  width: 120px;
+  height: 60px;
+  position: relative;
+  animation: breathe 3s ease-in-out infinite 1s;
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1.1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+.infinity-path {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: linear-gradient(45deg, #00FFD1 0%, #6FD2C0 50%, #00FFD1 100%);
+  border-radius: 60px;
+  clip-path: polygon(
+    50% 0%,
+    100% 38%,
+    82% 61%,
+    50% 50%,
+    18% 61%,
+    0% 38%,
+    50% 0%,
+    100% 38%,
+    82% 61%,
+    100% 100%,
+    50% 62%,
+    0% 100%,
+    18% 61%,
+    50% 50%
+  );
+  box-shadow: 
+    0 0 20px rgba(0, 255, 209, 0.5),
+    0 0 40px rgba(0, 255, 209, 0.3),
+    0 0 60px rgba(0, 255, 209, 0.1);
+  filter: blur(0.5px);
+}
+
+.infinity-path::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #00FFD1, #6FD2C0, #00FFD1);
+  border-radius: 60px;
+  clip-path: inherit;
+  z-index: -1;
+  filter: blur(4px);
+}
+
+.moving-highlight {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle, #FFFFFF 0%, #00FFD1 100%);
+  border-radius: 50%;
+  box-shadow: 
+    0 0 10px #FFFFFF,
+    0 0 20px #00FFD1,
+    0 0 30px #00FFD1;
+  animation: moveAlongInfinity 2s linear infinite;
+}
+
+@keyframes moveAlongInfinity {
+  0% {
+    left: 50%;
+    top: 0%;
+    transform: translate(-50%, -50%);
+  }
+  25% {
+    left: 85%;
+    top: 35%;
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  75% {
+    left: 15%;
+    top: 35%;
+    transform: translate(-50%, -50%);
+  }
+  100% {
+    left: 50%;
+    top: 0%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.tagline-container {
+  text-align: center;
+}
+
+.tagline {
+  font-family: 'KodeMono', 'Inter', system-ui, sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.word {
+  color: #FFFFFF;
+  opacity: 0;
+  animation: wordGlow 0.8s ease-out forwards;
+}
+
+.word-1 {
+  animation-delay: 1.5s;
+}
+
+.word-2 {
+  animation-delay: 2s;
+}
+
+.word-3 {
+  animation-delay: 2.5s;
+}
+
+.dot {
+  color: #00FFD1;
+  opacity: 0;
+  animation: dotGlow 0.8s ease-out forwards;
+  text-shadow: 0 0 10px #00FFD1;
+}
+
+.word-1 + .dot {
+  animation-delay: 1.8s;
+}
+
+.word-2 + .dot {
+  animation-delay: 2.3s;
+}
+
+@keyframes wordGlow {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  50% {
+    opacity: 0.7;
+    text-shadow: 0 0 5px #FFFFFF;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+}
+
+@keyframes dotGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.2);
+    text-shadow: 0 0 15px #00FFD1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    text-shadow: 0 0 10px #00FFD1;
+  }
+}
+
+.tagline {
+  animation: finalPulse 1s ease-out 3s;
+}
+
+@keyframes finalPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .infinity-loop {
+    width: 80px;
+    height: 40px;
+  }
+  
+  .tagline {
+    font-size: 20px;
+    letter-spacing: 1px;
+  }
+}

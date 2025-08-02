@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=KodeMono:wght@100..900&display=swap');
+
+.dark-header {
+  background: #000000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 16px 7.6923%;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 80px;
+  z-index: 1000;
+  box-sizing: border-box;
+  transition: all 0.4s ease-in-out;
+}
+
+.dark-header.scrolled {
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 255, 209, 0.3);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1400px;
+  margin: 0 auto;
+  height: 100%;
+}
+
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: all 0.4s ease-in-out;
+}
+
+.logo-container:hover {
+  transform: scale(1.02);
+}
+
+.company-name {
+  font-family: 'KodeMono', 'Inter', system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.company-tagline {
+  font-family: 'KodeMono', 'Inter', system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  color: #00FFD1;
+  letter-spacing: 2px;
+  text-transform: lowercase;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.dark-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.dark-nav-link {
+  background: none;
+  border: none;
+  color: #4D4D4D;
+  text-decoration: none;
+  font-family: 'KodeMono', 'Inter', system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  padding: 8px 0;
+}
+
+.dark-nav-link:hover {
+  color: #FFFFFF;
+}
+
+.dark-nav-link.active {
+  color: #6FD2C0;
+}
+
+.btn-primary {
+  background: #00FFD1;
+  color: #000000;
+  border: none;
+  border-radius: 0px;
+  padding: 14px 24px;
+  font-family: 'KodeMono', 'Inter', system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.4s ease-in-out;
+  min-height: 56px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.btn-primary:hover {
+  background: rgba(0, 255, 209, 0.1);
+  color: #00FFD1;
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(0, 255, 209, 0.3);
+}
+
+.btn-primary:active {
+  background: #6FD2C0;
+  transform: scale(0.98);
+}
+
+.header-cta {
+  min-width: 120px;
+}
+
+.mobile-menu-toggle {
+  display: none;
+  flex-direction: column;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  gap: 4px;
+}
+
+.mobile-menu-toggle span {
+  width: 24px;
+  height: 2px;
+  background: #FFFFFF;
+  transition: all 0.3s ease;
+}
+
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.98);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 20px 7.6923%;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.mobile-nav-link {
+  background: none;
+  border: none;
+  color: #4D4D4D;
+  font-family: 'KodeMono', 'Inter', system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  cursor: pointer;
+  padding: 12px 0;
+  text-align: left;
+  transition: color 0.3s ease;
+}
+
+.mobile-nav-link:hover {
+  color: #FFFFFF;
+}
+
+.mobile-cta {
+  margin-top: 10px;
+  align-self: flex-start;
+}
+
+.desktop-nav {
+  display: flex;
+}
+
+@media (max-width: 768px) {
+  .dark-header {
+    padding: 16px 20px;
+    height: 70px;
+  }
+
+  .company-name {
+    font-size: 20px;
+  }
+
+  .company-tagline {
+    font-size: 8px;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+  }
+
+  .mobile-menu {
+    padding: 20px 20px;
+  }
+}
